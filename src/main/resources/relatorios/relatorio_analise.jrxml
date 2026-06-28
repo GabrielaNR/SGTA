@@ -1,0 +1,287 @@
+<!-- Created with Jaspersoft Studio version 7.0.6.final using JasperReports Library version 7.0.6-5d2a603fdc6b3db8f842a83383e594f41891534d  -->
+<jasperReport name="relatorio_analise" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="e5923686-32ff-49e9-9eaf-33855eefd70c">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="New Data Adapter"/>
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<parameter name="ID_ANALISE" class="java.lang.Integer"/>
+	<query language="sql"><![CDATA[SELECT
+
+-- TRANSFORMADOR
+t.id AS transformador_id,
+t.localizacao,
+t.potencia,
+
+-- ANALISE
+a.data_coleta,
+a.laboratorio,
+
+-- FISICO QUIMICO
+fq.aspecto_visual,
+fq.cor,
+fq.teor_agua,
+fq.rigidez_dieletrica,
+
+-- CROMATOGRAFICO
+c.h2,
+c.ch4,
+c.c2h2,
+c.co,
+c.total_gases,
+
+-- PCB
+p.resultado,
+p.recomendacoes
+
+FROM analise_oleo a
+
+INNER JOIN transformador t
+ON t.id = a.transformador_id
+
+LEFT JOIN fisico_quimico fq
+ON fq.analise_id = a.id
+
+LEFT JOIN cromatografico c
+ON c.analise_id = a.id
+
+LEFT JOIN pcb p
+ON p.analise_id = a.id
+
+WHERE a.id = $P{ID_ANALISE}]]></query>
+	<field name="transformador_id" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="id"/>
+		<property name="com.jaspersoft.studio.field.label" value="transformador_id"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="transformador"/>
+	</field>
+	<field name="localizacao" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="localizacao"/>
+		<property name="com.jaspersoft.studio.field.label" value="localizacao"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="transformador"/>
+	</field>
+	<field name="potencia" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="potencia"/>
+		<property name="com.jaspersoft.studio.field.label" value="potencia"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="transformador"/>
+	</field>
+	<field name="data_coleta" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="data_coleta"/>
+		<property name="com.jaspersoft.studio.field.label" value="data_coleta"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="analise_oleo"/>
+	</field>
+	<field name="laboratorio" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="laboratorio"/>
+		<property name="com.jaspersoft.studio.field.label" value="laboratorio"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="analise_oleo"/>
+	</field>
+	<field name="aspecto_visual" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="aspecto_visual"/>
+		<property name="com.jaspersoft.studio.field.label" value="aspecto_visual"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="fisico_quimico"/>
+	</field>
+	<field name="cor" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="cor"/>
+		<property name="com.jaspersoft.studio.field.label" value="cor"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="fisico_quimico"/>
+	</field>
+	<field name="teor_agua" class="java.lang.Float">
+		<property name="com.jaspersoft.studio.field.name" value="teor_agua"/>
+		<property name="com.jaspersoft.studio.field.label" value="teor_agua"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="fisico_quimico"/>
+	</field>
+	<field name="rigidez_dieletrica" class="java.lang.Float">
+		<property name="com.jaspersoft.studio.field.name" value="rigidez_dieletrica"/>
+		<property name="com.jaspersoft.studio.field.label" value="rigidez_dieletrica"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="fisico_quimico"/>
+	</field>
+	<field name="h2" class="java.lang.Float">
+		<property name="com.jaspersoft.studio.field.name" value="h2"/>
+		<property name="com.jaspersoft.studio.field.label" value="h2"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cromatografico"/>
+	</field>
+	<field name="ch4" class="java.lang.Float">
+		<property name="com.jaspersoft.studio.field.name" value="ch4"/>
+		<property name="com.jaspersoft.studio.field.label" value="ch4"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cromatografico"/>
+	</field>
+	<field name="c2h2" class="java.lang.Float">
+		<property name="com.jaspersoft.studio.field.name" value="c2h2"/>
+		<property name="com.jaspersoft.studio.field.label" value="c2h2"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cromatografico"/>
+	</field>
+	<field name="co" class="java.lang.Float">
+		<property name="com.jaspersoft.studio.field.name" value="co"/>
+		<property name="com.jaspersoft.studio.field.label" value="co"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cromatografico"/>
+	</field>
+	<field name="total_gases" class="java.lang.Float">
+		<property name="com.jaspersoft.studio.field.name" value="total_gases"/>
+		<property name="com.jaspersoft.studio.field.label" value="total_gases"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cromatografico"/>
+	</field>
+	<field name="resultado" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="resultado"/>
+		<property name="com.jaspersoft.studio.field.label" value="resultado"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="pcb"/>
+	</field>
+	<field name="recomendacoes" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="recomendacoes"/>
+		<property name="com.jaspersoft.studio.field.label" value="recomendacoes"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="pcb"/>
+	</field>
+	<background splitType="Stretch"/>
+	<title height="64" splitType="Stretch">
+		<element kind="staticText" uuid="03387cc7-907c-45a5-8751-78a27eabc646" x="187" y="17" width="180" height="30" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Relatório Geral de Análise de Óleo]]></text>
+		</element>
+	</title>
+	<pageHeader height="35" splitType="Stretch"/>
+	<columnHeader height="40" splitType="Stretch"/>
+	<detail>
+		<band height="351" splitType="Stretch">
+			<element kind="staticText" uuid="0aa8704e-a82e-4345-adfe-322004fb3ccb" x="227" y="0" width="100" height="30" hTextAlign="Center" vTextAlign="Middle">
+				<text><![CDATA[TRANSFORMADOR]]></text>
+			</element>
+			<element kind="textField" uuid="15067225-a83d-4e89-adfc-32d576186ad3" x="80" y="40" width="100" height="30" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[$F{transformador_id}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="d00c3474-1972-4630-ac75-03aacd70f31d"/>
+			</element>
+			<element kind="staticText" uuid="ce40b482-c846-4e87-bb38-a6bcabb08c18" x="0" y="40" width="80" height="30" hTextAlign="Center" vTextAlign="Middle">
+				<text><![CDATA[Transformador:]]></text>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="d00c3474-1972-4630-ac75-03aacd70f31d"/>
+			</element>
+			<element kind="textField" uuid="69b3a6de-f0f0-4d96-9152-e6d4c9575b1e" x="270" y="40" width="100" height="30" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[$F{localizacao}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="2d850e33-f45d-4793-9eb7-086e0d21b7e2"/>
+			</element>
+			<element kind="staticText" uuid="b3bc7e06-b6b5-4bad-96cc-85f3836ef014" x="180" y="40" width="90" height="30" hTextAlign="Center" vTextAlign="Middle">
+				<text><![CDATA[Localização:]]></text>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="2d850e33-f45d-4793-9eb7-086e0d21b7e2"/>
+			</element>
+			<element kind="textField" uuid="239b7caa-c37d-4309-8074-16ed36cb47f9" x="450" y="40" width="100" height="30" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[$F{potencia}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="40fddc4e-b33b-4bf3-afa7-ad6e3fe2dd67"/>
+			</element>
+			<element kind="staticText" uuid="861cf510-9060-429e-ad96-893727750467" x="370" y="40" width="80" height="30" hTextAlign="Center" vTextAlign="Middle">
+				<text><![CDATA[Potência:]]></text>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="40fddc4e-b33b-4bf3-afa7-ad6e3fe2dd67"/>
+			</element>
+			<element kind="staticText" uuid="e0c41784-9a1e-45d1-b0bb-4ab8ad03551f" x="227" y="80" width="100" height="30" hTextAlign="Center" vTextAlign="Middle">
+				<text><![CDATA[Análise]]></text>
+			</element>
+			<element kind="textField" uuid="ca952025-b642-4cd8-922a-852e593681de" x="187" y="115" width="100" height="30" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[$F{data_coleta}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="46552f3b-8f83-489f-a060-9004c6696d10"/>
+			</element>
+			<element kind="staticText" uuid="c8349e95-a237-44c4-9b88-50d129243b23" x="87" y="115" width="100" height="30" hTextAlign="Center" vTextAlign="Middle">
+				<text><![CDATA[Data da coleta:]]></text>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="46552f3b-8f83-489f-a060-9004c6696d10"/>
+			</element>
+			<element kind="textField" uuid="00ccb8e9-aa0e-4c49-9c34-09cfa21598ed" x="387" y="115" width="100" height="30" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[$F{laboratorio}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="3746d917-adaa-4647-9b3c-9f0d9d73fb69"/>
+			</element>
+			<element kind="staticText" uuid="91e8ed84-56d7-4449-89dd-4ba6eb165189" x="287" y="115" width="100" height="30" hTextAlign="Center" vTextAlign="Middle">
+				<text><![CDATA[Laboratorio:]]></text>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="3746d917-adaa-4647-9b3c-9f0d9d73fb69"/>
+			</element>
+			<element kind="staticText" uuid="5a7ea5d0-756c-4f3e-b719-2c5246e19c61" x="0" y="150" width="100" height="30" hTextAlign="Center" vTextAlign="Middle">
+				<text><![CDATA[Físico-Química]]></text>
+			</element>
+			<element kind="textField" uuid="2c4b3473-5bbc-43ab-9fac-ebc8f81cfd90" x="80" y="180" width="100" height="30" vTextAlign="Middle">
+				<expression><![CDATA[$F{aspecto_visual}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="f68b54d1-23fe-4297-88d3-fc610f2b04cd"/>
+			</element>
+			<element kind="staticText" uuid="07cedae2-d9e8-4031-9c30-8a40ef10b4bd" x="0" y="180" width="80" height="30" vTextAlign="Middle">
+				<text><![CDATA[Aspecto Visual:]]></text>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="f68b54d1-23fe-4297-88d3-fc610f2b04cd"/>
+			</element>
+			<element kind="textField" uuid="a8b82855-073d-489e-9445-980f798aad83" x="80" y="210" width="100" height="30" vTextAlign="Middle">
+				<expression><![CDATA[$F{cor}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="561754a3-4dd9-40da-89ed-6037295b5799"/>
+			</element>
+			<element kind="staticText" uuid="d744c30f-8022-4aa7-811d-a05271224762" x="0" y="210" width="80" height="30" vTextAlign="Middle">
+				<text><![CDATA[Cor:]]></text>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="561754a3-4dd9-40da-89ed-6037295b5799"/>
+			</element>
+			<element kind="textField" uuid="d19240aa-3acc-4be3-899a-bb8f2a148755" x="80" y="240" width="100" height="30" vTextAlign="Middle">
+				<expression><![CDATA[$F{teor_agua}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="69bf2643-0adf-4110-9eb4-a5a3518eedb3"/>
+			</element>
+			<element kind="staticText" uuid="cd15e0a0-9b10-4203-9768-d8fb79d8aa8b" x="0" y="240" width="80" height="30" vTextAlign="Middle">
+				<text><![CDATA[Teor de água:]]></text>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="69bf2643-0adf-4110-9eb4-a5a3518eedb3"/>
+			</element>
+			<element kind="textField" uuid="d64cdbbb-9901-4d84-be7b-c8c0cc6da251" x="80" y="270" width="100" height="30" vTextAlign="Middle">
+				<expression><![CDATA[$F{rigidez_dieletrica}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="bf9e40d2-2988-4e65-96f6-b340831f58ff"/>
+			</element>
+			<element kind="staticText" uuid="85fad3f6-932e-4a7c-b5f3-6ef6dd3aa12e" x="0" y="270" width="80" height="30" vTextAlign="Middle">
+				<text><![CDATA[Rigidez Dielétrica:]]></text>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="bf9e40d2-2988-4e65-96f6-b340831f58ff"/>
+			</element>
+			<element kind="staticText" uuid="7caf48cb-e5fa-435f-8fb9-6373aed70f44" x="200" y="150" width="100" height="30" hTextAlign="Center" vTextAlign="Middle">
+				<text><![CDATA[Cromatográfica]]></text>
+			</element>
+			<element kind="textField" uuid="d14c7841-b1bc-482f-a90c-c92e68877c93" x="270" y="180" width="100" height="30" vTextAlign="Middle">
+				<expression><![CDATA[$F{h2}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="d90e7544-7906-4858-9167-ee44a712e121"/>
+			</element>
+			<element kind="staticText" uuid="04cccbb1-17c4-41b7-923e-efb414871d05" x="200" y="180" width="70" height="30" hTextAlign="Left" vTextAlign="Middle">
+				<text><![CDATA[H2:]]></text>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="d90e7544-7906-4858-9167-ee44a712e121"/>
+			</element>
+			<element kind="textField" uuid="0b63c4f3-9a9a-4e39-ab1c-a2e66abcb361" x="270" y="210" width="100" height="30" vTextAlign="Middle">
+				<expression><![CDATA[$F{ch4}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="3f5c6552-c858-4eeb-8f6b-3c7310b30587"/>
+			</element>
+			<element kind="staticText" uuid="f2fbc6ce-a55d-4b9a-a0ca-306c26ae677c" x="200" y="210" width="70" height="30" hTextAlign="Left" vTextAlign="Middle">
+				<text><![CDATA[CH4:]]></text>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="3f5c6552-c858-4eeb-8f6b-3c7310b30587"/>
+			</element>
+			<element kind="textField" uuid="4663cfde-8a92-4916-b8f0-65b716192126" x="270" y="240" width="100" height="30" vTextAlign="Middle">
+				<expression><![CDATA[$F{c2h2}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="f18c8a97-5238-4e46-88a7-082b92757e02"/>
+			</element>
+			<element kind="staticText" uuid="0b4fa7c5-2a0f-4b86-9ede-2ad1f9bff147" x="200" y="240" width="70" height="30" vTextAlign="Middle">
+				<text><![CDATA[C2H2:]]></text>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="f18c8a97-5238-4e46-88a7-082b92757e02"/>
+			</element>
+			<element kind="textField" uuid="cbde53bc-7631-4a96-b21f-4aa999656a7e" x="270" y="270" width="100" height="30" vTextAlign="Middle">
+				<expression><![CDATA[$F{co}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="bd69c422-f694-4342-a55c-c27db1d93458"/>
+			</element>
+			<element kind="staticText" uuid="491eaaac-cb7c-47ed-9914-997db4279401" x="200" y="270" width="70" height="30" vTextAlign="Middle">
+				<text><![CDATA[CO:]]></text>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="bd69c422-f694-4342-a55c-c27db1d93458"/>
+			</element>
+			<element kind="textField" uuid="3ff41e5c-6723-43e2-b7bc-5f8becbb31ab" x="270" y="300" width="100" height="30" vTextAlign="Middle">
+				<expression><![CDATA[$F{total_gases}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="dad16ec0-c762-4153-bb3a-d4873a5e59fc"/>
+			</element>
+			<element kind="staticText" uuid="0873a996-dcff-49bb-91cf-4e7d87f07c67" x="200" y="300" width="70" height="30" vTextAlign="Middle">
+				<text><![CDATA[Total Gases:]]></text>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="dad16ec0-c762-4153-bb3a-d4873a5e59fc"/>
+			</element>
+			<element kind="staticText" uuid="b4f52ed1-06bb-4972-ad36-4b243bd7c9d6" x="390" y="150" width="100" height="30" hTextAlign="Center" vTextAlign="Middle">
+				<text><![CDATA[PCB]]></text>
+			</element>
+			<element kind="textField" uuid="676296fa-5b07-4ca1-87d7-1c1b2bfe4d44" x="453" y="180" width="100" height="30" vTextAlign="Middle">
+				<expression><![CDATA[$F{resultado}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="565f77c9-031e-4214-8f2c-1a1456bc7af2"/>
+			</element>
+			<element kind="staticText" uuid="9fcec52f-6d49-45ff-92b4-e0b3c6d1d7ad" x="390" y="180" width="63" height="30" vTextAlign="Middle">
+				<text><![CDATA[Resultado:]]></text>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="565f77c9-031e-4214-8f2c-1a1456bc7af2"/>
+			</element>
+			<element kind="textField" uuid="c6127c88-450b-42fc-989d-91af3cb6718b" x="390" y="240" width="163" height="90" hTextAlign="Justified" vTextAlign="Justified">
+				<expression><![CDATA[$F{recomendacoes}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="f9d6f893-828d-4929-8e8b-16f416f75764"/>
+			</element>
+			<element kind="staticText" uuid="d1bc2d4f-2100-46c5-8621-93a8b5dbe6ba" x="390" y="210" width="163" height="30" hTextAlign="Center" vTextAlign="Middle">
+				<text><![CDATA[Recomendações]]></text>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="f9d6f893-828d-4929-8e8b-16f416f75764"/>
+			</element>
+		</band>
+	</detail>
+	<columnFooter height="83" splitType="Stretch"/>
+	<pageFooter height="76" splitType="Stretch"/>
+	<summary height="42" splitType="Stretch"/>
+</jasperReport>

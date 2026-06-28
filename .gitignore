@@ -1,0 +1,17 @@
+target/
+*.class
+
+.idea/
+.vscode/
+nbproject/private/
+
+*.log
+
+*.pdf
+
+.DS_Store
+
+dependency-reduced-pom.xml
+
+.env
+config.properties
